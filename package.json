@@ -5,13 +5,13 @@
   "license": "MIT",
   "scripts": {
     "prebuild": "rimraf dist",
-    "build": "cross-env NODE_ENV=production nest build",
+    "build": "node init && cross-env NODE_ENV=production nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "start": "nest start",
-    "dev": "nodemon src/main.ts",
-    "start:dev": "cross-env NODE_ENV=development  nest start --watch",
-    "start:debug": "nest start --debug --watch",
-    "start:prod": "cross-env NODE_ENV=production node dist/main",
+    "start": "node init && nest start",
+    "dev": "node init && nodemon src/main.ts",
+    "start:dev": "node init && cross-env NODE_ENV=development  nest start --watch",
+    "start:debug": "node init && nest start --debug --watch",
+    "start:prod": "node init && cross-env NODE_ENV=production node dist/main",
     "lint": "eslint '{src,apps,libs,test}/**/*.ts' --fix",
     "test": "jest",
     "test:watch": "jest --watch",
@@ -20,7 +20,8 @@
     "seedrefresh": "cross-env NODE_ENV=development ts-node src/seeder/seeder.ts  --refresh",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "cross-env NODE_ENV=test  jest --config ./test/jest-e2e.json  --forceExit",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "preinstall": "node dist/setup.js"
   },
   "dependencies": {
     "@google-cloud/vision": "^5.3.3",
